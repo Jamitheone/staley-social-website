@@ -43,3 +43,13 @@ nurture flows
 30% more Google Business Profile views
 ticket sales in month 1
 14 Leads today
+
+# --- 12/01: Groq fallback (Strata down) quotes these differently. Real case-study numbers (results.html)
+# and the homepage product mock, which is labeled "Staley OS dashboard · example view" ---
+More ticket sales
+Leads in week 1
+Open pipeline
+Google rating
+$8,500
+$5,200
+$12,000
