@@ -65,6 +65,10 @@
       "destination": "/focal-lite.html"
     },
     {
+      "source": "/cortex",
+      "destination": "/cortex.html"
+    },
+    {
       "source": "/:app/privacy",
       "destination": "/:app/privacy.html"
     },
