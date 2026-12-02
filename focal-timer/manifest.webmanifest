@@ -1,0 +1,1 @@
+{"name":"Focal Timer","short_name":"Focal","description":"A work block timer that blurs the page when your block is up and counts your break.","start_url":"./","scope":"./","display":"standalone","background_color":"#0c0e13","theme_color":"#0c0e13","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
