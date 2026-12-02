@@ -116,5 +116,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/downloads/FocalLite-1.0.0.dmg",
+      "destination": "/downloads/Focal-1.1.0.dmg",
+      "permanent": false
+    }
   ]
 }
