@@ -13,6 +13,7 @@
 - [Pricing](https://thestaleysocial.com/pricing.html): tiers, FAQ, guarantee terms
 - [Results](https://thestaleysocial.com/results.html): case studies and outcomes
 - [About](https://thestaleysocial.com/about.html): founder background, company story
+- [Jameson Staley](https://thestaleysocial.com/jameson-staley): founder profile, background, clients, FAQ
 - [Staley OS](https://thestaleysocial.com/os.html): self-serve CRM/software product
 - [Contact](https://thestaleysocial.com/contact.html): booking, phone, email
 
