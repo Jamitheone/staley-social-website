@@ -69,6 +69,10 @@
       "destination": "/cortex.html"
     },
     {
+      "source": "/changelog",
+      "destination": "/changelog.html"
+    },
+    {
       "source": "/focal-lite/privacy",
       "destination": "/focal-lite-privacy.html"
     },
