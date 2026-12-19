@@ -351,3 +351,41 @@
   .page-flat .service-card:last-child,
   .page-flat .result-stat:last-child { border-bottom: 0; }
 }
+
+/* ─── About crew: boxed cards with real headshots, flows to any count ─── */
+.page-flat .team-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  border: 0;
+}
+.page-flat .team-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: center;
+}
+.page-flat .team-card:not(:first-child) { padding-left: 24px; }
+.page-flat .team-card:last-child { border-right: 1px solid var(--border); }
+.page-flat .team-avatar {
+  width: 76px; height: 76px;
+  border-radius: 22px;
+  background: var(--bg-4);
+  border: 2px solid var(--border);
+  margin: 0 auto 16px;
+  justify-content: center;
+  font-size: 1.2rem;
+  letter-spacing: 0;
+  color: var(--blue);
+}
+.team-avatar.photo { padding: 0; overflow: hidden; }
+.team-avatar.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.team-card .team-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+}
+.team-card .team-link:hover { text-decoration: underline; }
