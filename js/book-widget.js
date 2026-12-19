@@ -33,6 +33,14 @@
     byDay[k].forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ob'; b.textContent = fmtT(s); b.setAttribute('aria-pressed', 'false');
       b.onclick = function () { sel = s; [].forEach.call(t.children, function (x) { x.setAttribute('aria-pressed', x === b); }); form(); }; t.appendChild(b); });
   }
+  function pow() { // proof of work: grind a server challenge so bulk POSTs are expensive (cheap for one human, ~1s)
+    return fetch('/api/book?challenge=1').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (ch) {
+      var enc = new TextEncoder(), x = 0, bits = ch.bits;
+      function ok(h) { var b = new Uint8Array(h), n = 0; for (var i = 0; i < b.length && n < bits; i++) { if (b[i] === 0) n += 8; else { n += Math.clz32(b[i]) - 24; break; } } return n >= bits; }
+      function step() { return crypto.subtle.digest('SHA-256', enc.encode(ch.c + ':' + x)).then(function (h) { if (ok(h)) return { c: ch.c, x: x }; x++; return step(); }); }
+      return step();
+    });
+  }
   function act(body, done) {
     fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); })
@@ -51,7 +59,7 @@
     f.querySelector('form').onsubmit = function (e) {
       e.preventDefault(); var fd = new FormData(e.target), body = { start: sel }; fd.forEach(function (v, k) { body[k] = v; });
       var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Booking...';
-      fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      pow().then(function (p) { body.pow = p; return fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); })
         .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); })
         .then(function (x) {
           if (x[1].ok) { if (window.gtag) gtag('event', 'booking_confirmed'); el.innerHTML = '<div class="ob-msg ob-ok"><strong>You\'re booked.</strong> ' + x[1].local + '. A confirmation is on its way to your email.</div>'; return; }
