@@ -200,7 +200,7 @@
   <section class="section" id="audit">
     <div class="container">
 
-      <!-- BOOKING CALENDAR (GoHighLevel) -->
+      <!-- BOOKING CALENDAR (owned, M9: js/book-widget.js -> /api/book -> our CRM) -->
       <div id="book" style="margin-bottom:64px;">
         <div data-es="Reservar llamada" class="section-label">Book a call</div>
         <h2 data-es="Llamada de auditoría<br>gratis de 15 minutos." class="display-sm mb-16">Free 15-minute<br>audit call.</h2>
@@ -245,7 +245,8 @@
           <div data-es="Una sola persona responsable, respaldada por software que responde a los leads en menos de 60 segundos y nunca se toma un día libre." style="text-align:center;margin-top:22px;color:var(--text-3);font-size:0.85rem;">One accountable person, backed by software that answers leads in under 60 seconds and never takes a day off.</div>
         </div>
         <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;overflow:hidden;" class="reveal">
-          <iframe data-es-title="Reserva una llamada de auditoría gratis de 15 minutos" src="https://api.leadconnectorhq.com/widget/booking/NaxMeovXbpOUwKhhK5RB" style="width:100%;border:none;overflow:hidden;min-height:720px;display:block;" scrolling="no" id="msgsndr_NaxMeovXbpOUwKhhK5RB" title="Book a free 15-minute audit call"></iframe>
+          <div id="own-booking"></div>
+          <script defer src="js/book-widget.js?v=1"></script>
         </div>
       </div>
 
