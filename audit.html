@@ -157,17 +157,14 @@
         </div>
 
         <!-- RIGHT: AUDIT REQUEST FORM -->
-        <!-- GHL Prospecting Widget with native-form failover. The widget 404s to a
-             white page whenever the GHL Prospecting add-on billing lapses, so
-             /api/widget-check probes it server-side and this page swaps in the
-             original audit form when it is down. The funnel never white-screens. -->
+        <!-- Owned native audit form. The old GHL Prospecting widget was retired
+             (Dec 2026, GHL let-ride / migration off GHL); this form writes to our
+             own CRM (track.thestaleysocial.com via /api/audit-lead) with an email
+             notify, so the free-audit funnel has no GHL dependency. -->
         <div>
           <div class="contact-form reveal">
             <h3 data-es="Obtén tu auditoría gratis">Get your free audit</h3>
-            <div id="widget-wrap">
-              <iframe src="https://services.leadconnectorhq.com/prospecting/widgets/public/6a669a92ca53d71c4a2d8307" style="width:100%;border:none;overflow:hidden;min-height:820px;display:block;" scrolling="no" id="prospecting-widget-6a669a92ca53d71c4a2d8307" title="Get Your Report from The Staley OS" data-es-title="Obtén tu informe de The Staley OS"></iframe>
-            </div>
-            <div id="audit-fallback" style="display:none;">
+            <div id="audit-fallback">
             <form id="audit-form" action="https://formsubmit.co/thestaleysocial@gmail.com" method="POST">
               <input type="hidden" name="_subject" value="AUDIT REQUEST from thestaleysocial.com">
               <input type="hidden" name="_next" value="https://thestaleysocial.com/audit.html?sent=true">
@@ -286,19 +283,9 @@
         if (b) { b.style.display = 'block'; setTimeout(function(){ b.style.display = 'none'; }, 6000); }
       });
     }
-    // Widget failover: if the GHL Prospecting widget is dead (billing lapse → 404
-    // white page), hide it and show the native audit form. Any doubt → form,
-    // because the form path always works and a white page converts nobody.
-    document.addEventListener('DOMContentLoaded', function() {
-      fetch('/api/widget-check').then(function(r){ return r.json(); }).then(function(d) {
-        if (d && d.ok) return;
-        document.getElementById('widget-wrap').style.display = 'none';
-        document.getElementById('audit-fallback').style.display = 'block';
-      }).catch(function() {
-        document.getElementById('widget-wrap').style.display = 'none';
-        document.getElementById('audit-fallback').style.display = 'block';
-      });
-    });
+    // GHL Prospecting widget retired (Dec 2026, GHL let-ride). The owned native audit
+    // form below is now the sole path: it writes to our own CRM (track.thestaleysocial.com
+    // via /api/audit-lead) first, with an email notify. No GHL dependency on this page.
     // Audit form: CRM insert via /api/audit-lead (server) + email notify via formsubmit (browser).
     // formsubmit only works from the browser (it 403s server-side POSTs), so the email is fired here.
     document.addEventListener('DOMContentLoaded', function() {
