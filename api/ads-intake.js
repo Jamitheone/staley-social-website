@@ -1,8 +1,7 @@
-import { storeLead, isTest, crmUpsert } from './_own.js';
-// Vercel serverless: Staley OS ads-intake form → TSS GHL sub-account.
-// Sent AFTER a client says yes to ads. Creates/updates the contact, attaches ALL
-// questionnaire answers as an ADS INTAKE note, drops a card into the Marketing
-// Pipeline, then generates a draft keyword/ads plan as a second note.
+import { storeLead, isTest, leadLost } from './_own.js';
+// Vercel serverless: Staley OS ads-intake form → our own lead store (backup path in _own.js).
+// Sent AFTER a client says yes to ads. Then generates a draft keyword/ads plan from the answers,
+// stored as its own 'ads-plan' line.
 async function generateAdsPlan(business, answers) {
   const answersText = Object.entries(answers)
     .filter(([, v]) => v && String(v).trim())
@@ -74,95 +73,21 @@ export default async function handler(req, res) {
   if (honey) return res.status(200).json({ ok: true }); // bot trap
   if (!email || !business) return res.status(400).json({ error: 'Missing required fields' });
 
-  const [firstName, ...rest] = String(contactName || '').trim().split(' ');
-  const base = 'https://services.leadconnectorhq.com';
-  const headers = {
-    Authorization: `Bearer ${process.env.GHL_TSS_API_TOKEN}`,
-    Version: '2021-07-28',
-    'Content-Type': 'application/json',
-  };
-
-  // our own store first (runs alongside GHL), GHL is the second copy
-  const storing = storeLead('ads-intake', { contactName, email, phone, business, answers });
-  if (isTest(email)) {
-    const stored = await storing;
-    return res.status(stored ? 200 : 502).json({ ok: stored, stored, test: true });
+  const fields = { contactName, email, phone, business, answers };
+  const stored = await storeLead('ads-intake', fields);
+  if (isTest(email)) return res.status(stored ? 200 : 502).json({ ok: !!stored, stored: !!stored, test: true });
+  if (!stored) {
+    leadLost('ads-intake', fields);
+    return res.status(502).json({ error: 'Could not save your intake, please email jameson@thestaleysocial.com' });
   }
-
-  // upsert WITHOUT phone (GHL dedupes by phone — /ghl manual §5), PUT phone after
-  const upsert = await crmUpsert(`${base}/contacts/upsert`, headers, {
-      locationId: process.env.GHL_TSS_LOCATION_ID,
-      firstName: firstName || business,
-      lastName: rest.join(' '),
-      email,
-      companyName: business,
-      source: 'Ads Intake Form',
-      tags: ['ads-intake', 'ads-ready'],
-    });
-  const data = upsert.data;
-  const stored = await storing;
-  if (!upsert.ok) {
-    console.error('GHL upsert failed', upsert.status, data, stored ? 'kept in our own store' : 'LEAD LOST: neither store took it', email);
-    if (!stored) return res.status(502).json({ error: 'CRM error' });
-    return res.status(200).json({ ok: true, stored, crm: false });
-  }
-  const contactId = data.contact && data.contact.id;
-
-  if (phone && contactId) {
-    await fetch(`${base}/contacts/${contactId}`, {
-      method: 'PUT', headers, body: JSON.stringify({ phone }),
-    }).catch(() => {});
-  }
-
-  // full questionnaire → one note on the contact (this is the info Jameson works with)
-  if (contactId && answers && typeof answers === 'object') {
-    const noteBody = 'ADS INTAKE\n\n' +
-      Object.entries(answers)
-        .filter(([, v]) => v && String(v).trim())
-        .map(([k, v]) => `${k}: ${v}`)
-        .join('\n');
-    await fetch(`${base}/contacts/${contactId}/notes`, {
-      method: 'POST', headers, body: JSON.stringify({ body: noteBody }),
-    }).catch(() => {});
-
-    // draft keyword/ads plan, generated from the same answers — best effort, never blocks the submit
+  // draft keyword/ads plan from the same answers, kept as its own line in our store. Best effort, never blocks the submit.
+  if (answers && typeof answers === 'object') {
     try {
       const plan = await generateAdsPlan(business, answers);
-      if (plan) {
-        const planBody = 'ADS PLAN (AI draft — review before deploying)\n\n' +
-          `Platforms: ${plan.platforms_recommended.join(', ')}\n\n` +
-          `Primary keywords:\n${plan.primary_keywords.map((k) => `- ${k}`).join('\n')}\n\n` +
-          `Negative keywords:\n${plan.negative_keywords.map((k) => `- ${k}`).join('\n')}\n\n` +
-          plan.ad_groups.map((g) =>
-            `Ad group: ${g.name}\nKeywords: ${g.keywords.join(', ')}\nHeadlines: ${g.headlines.join(' | ')}\nDescriptions: ${g.descriptions.join(' | ')}`
-          ).join('\n\n') +
-          `\n\nTargeting: ${plan.targeting_summary}\n\n` +
-          `Budget split: ${plan.daily_budget_split}\n\n` +
-          `Next steps:\n${plan.next_steps.map((s) => `- ${s}`).join('\n')}`;
-        await fetch(`${base}/contacts/${contactId}/notes`, {
-          method: 'POST', headers, body: JSON.stringify({ body: planBody }),
-        }).catch(() => {});
-      }
+      if (plan) await storeLead('ads-plan', { email, business, plan });
     } catch (err) {
       console.error('ads-plan generation failed', err);
     }
   }
-
-  // Marketing Pipeline card → surfaces in the daily leadcheck brief = the notification
-  if (contactId) {
-    await fetch(`${base}/opportunities/`, {
-      method: 'POST', headers,
-      body: JSON.stringify({
-        locationId: process.env.GHL_TSS_LOCATION_ID,
-        pipelineId: 'Ijv8HR88X8QFjaOayxKF',
-        pipelineStageId: '7c70932c-8991-4857-afcb-86136fb17cb8',
-        contactId,
-        name: `${business} - Ads Intake`,
-        status: 'open',
-        source: 'Ads Intake Form',
-      }),
-    }).catch(() => {});
-  }
-
-  return res.status(200).json({ ok: true, stored, contactId });
+  return res.status(200).json({ ok: true, stored: true, via: stored });
 }

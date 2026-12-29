@@ -124,12 +124,16 @@
         gtag('event', 'checkout_start', { tier: tier });
         var payload = { firstName: firstName, email: email, business: (fd.get('business') || '').trim(), tier: tier, utm: utm, ref: ref };
         // Capture the lead, then always hand off to Square (never trap the buyer if CRM hiccups).
+        // If our store was down (stored:false) or the call failed, the browser sends the lead to our inbox itself.
         fetch('/api/start-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-          .catch(function () {})
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (!j || j.stored === false) return window.tssLeadBackup('start', payload); })
+          .catch(function () { return window.tssLeadBackup('start', payload); })
           .finally(function () { window.location.href = square; });
       });
     })();
   </script>
+  <script src="js/lead-backup.js" defer></script>
   <script src="js/main.js?v=9" defer></script>
 </body>
 </html>
