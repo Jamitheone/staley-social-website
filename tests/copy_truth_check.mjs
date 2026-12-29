@@ -10,18 +10,26 @@ const BANNED = [
   /review requests?/i, /solicitudes de rese/i, /rating climbs/i, /reviews on autopilot/i, /ask happy customers/i,
   /\$300 to \$600/, /close 2x/i, /2x more/i, /2 to 3x/i, /lose 70%/i,
   /email marketing \+/i, /email campaigns/i, /marketing \+ campaign/i, /campañas de (email|correo)/i, /memberships? (\+|and)|\+ memberships|paid memberships/i, /membresías/i, /full reporting/i, /reportes completos/i, /funnels? (\+|and) (website|site) builder/i,
+  // commit B: Google guarantee (appended below by the guarantee commit)
 ];
-const rules = BANNED;
-const ALLOW = { 'ads-intake.html': [/call[- ]tracking/i] }; // ads-client intake question, not a plan promise
+const GUARANTEE = [
+  /30% (more|más)/i, /month 2 (is )?(completely |totally )?free/i, /mes 2 es (totalmente )?gratis/i, /month 2 is FREE/i,
+  /in the contract/i, /en el contrato/i, /Search Console/i, /engagement letter/i, /carta de contrataci/i,
+  /work for free/i, /guaranteed/i, /we guarantee/i, /guarantees? (results|30)/i, /written (results )?guarantee/i, /results guarantee/i, /the (staley )?guarantee/i,
+  /garantizad[oa]s?/i, /garantizamos/i, /garantía (staley|por escrito|de resultados|de rendimiento|del 30)/i, /resultados o el mes/i,
+];
+const WITH_B = process.env.COPY_CHECK_GUARANTEE !== '0';
+const rules = WITH_B ? BANNED.concat(GUARANTEE) : BANNED;
+const ALLOW = { 'ads-intake.html': [/call[- ]tracking/i], 'kc-comets-report.html': [/Search Console/i] }; // not plan or guarantee promises (client intake question; Comets report names a real tool) // ads-client intake question, not a plan promise
 const files = readdirSync('.').filter(f => f.endsWith('.html') && f !== 'onboard.html');
 let bad = 0;
 for (const f of files) {
   const lines = readFileSync(f, 'utf8').split('\n');
   lines.forEach((l, i) => {
     // blog posts and onboard.html are out of scope; css/comments are not customer copy
-    const body = l.replace(/<!--.*?-->/g, '').replace(/\.guarantee[\w-]*\s*[{,]/g, '');
-    for (const r of rules) { if ((ALLOW[f] || []).some(a => a.source === r.source)) continue; const m = body.match(r); if (m && !/class="guarantee|\/\*|\.guarantee|guarantee-/.test(m.input.slice(Math.max(0, m.index - 30), m.index))) { bad++; console.log(`${f}:${i + 1}  ${r}  ->  ${l.trim().slice(Math.max(0, m.index - 40), m.index + 70)}`); } }
+    const body = l.replace(/<!--.*?-->/g, '').replace(/class="[^"]*"/g, '');
+    for (const r of rules) { if ((ALLOW[f] || []).some(a => a.source === r.source)) continue; const m = body.match(r); if (m) { bad++; console.log(`${f}:${i + 1}  ${r}  ->  ${l.trim().slice(Math.max(0, m.index - 40), m.index + 70)}`); } }
   });
 }
 if (bad) { console.error(`copy_truth_check: FAIL (${bad} removed phrase(s) are back)`); process.exit(1); }
-console.log(`copy_truth_check: PASS (${files.length} pages)`);
+console.log(`copy_truth_check: PASS (${files.length} pages${WITH_B ? ', incl. guarantee' : ''})`);
