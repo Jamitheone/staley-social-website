@@ -62,7 +62,7 @@
       pow().then(function (p) { body.pow = p; return fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); })
         .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); })
         .then(function (x) {
-          if (x[1].ok) { if (window.gtag) gtag('event', 'booking_confirmed'); el.innerHTML = '<div class="ob-msg ob-ok"><strong>You\'re booked.</strong> ' + x[1].local + '. A confirmation is on its way to your email.</div>'; return; }
+          if (x[1].ok) { if (window.gtag) { gtag('event', 'booking_complete', { page: location.pathname }); gtag('event', 'booking_confirmed'); } el.innerHTML = '<div class="ob-msg ob-ok"><strong>You\'re booked.</strong> ' + x[1].local + '. A confirmation is on its way to your email.</div>'; return; }
           btn.disabled = false; btn.textContent = 'Try again';
           if (x[0] === 409) { msg('ob-err', 'Someone just took that time. Pick another.'); load(); } else msg('ob-err', (x[1].error || 'Something went wrong.') + ' ' + fb);
         }).catch(function () { btn.disabled = false; btn.textContent = 'Try again'; msg('ob-err', 'Could not reach booking. ' + fb); });
