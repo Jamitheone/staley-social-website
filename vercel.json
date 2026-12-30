@@ -29,6 +29,10 @@
       "destination": "/services.html"
     },
     {
+      "source": "/press",
+      "destination": "/press.html"
+    },
+    {
       "source": "/results",
       "destination": "/results.html"
     },

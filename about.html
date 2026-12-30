@@ -33,6 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=16">
   <link rel="stylesheet" href="css/flat.css?v=5">
+  <link rel="stylesheet" href="css/team.css?v=1">
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.25/dist/lenis.min.js"></script>
 <script type="application/ld+json">
 {
@@ -198,6 +199,7 @@
       <div data-es="Nuestra historia" class="section-label">Our story</div>
       <h1 data-es="Empezamos a los 15.<br><span class=&quot;text-gradient&quot;>Hechos para KC.</span>" class="display-lg">Started at 15.<br><span class="text-gradient">Built for KC.</span></h1>
       <p data-es="No somos una agencia de 50 personas con ejecutivos de cuenta que rotan y revisiones trimestrales. Somos un equipo compacto de gente que de verdad sabe de marketing, y estamos aquí mismo, en Kansas City.">We're not a 50-person agency with rotating account reps and quarterly reviews. We're a tight crew of people who actually know marketing, and we're right here in Kansas City.</p>
+      <a data-es="Conoce al equipo" class="roster-link" href="#team">Meet the team</a>
     </div>
   </section>
 
@@ -321,60 +323,90 @@
   </section>
 
   <!-- TEAM -->
-  <section class="section">
+  <section class="section team-section" id="team" aria-labelledby="team-title">
     <div class="container">
-      <div class="text-center mb-48">
-        <div data-es="Quién hace el trabajo" class="section-label" style="justify-content:center;">Who does the work</div>
-        <h2 data-es="Un equipo senior.<br>Un sistema que nunca duerme." class="display-md">A senior crew.<br>A system that never sleeps.</h2>
+      <header class="roster-head">
+        <div data-es="Quién hace el trabajo" class="section-label">Who does the work</div>
+        <h2 data-es="Quién hace qué." class="display-md" id="team-title">Who does what.</h2>
+        <p data-es="Cinco personas, cada una con un trabajo claro. Aquí está a quién preguntar por cada cosa.">Five people, each with a clear job. Here is who to ask about what.</p>
+        <a data-es="Lee el anuncio del equipo" class="roster-link" href="press.html">Read the team announcement</a>
+      </header>
+
+      <ul class="roster">
+        <li class="roster-row reveal">
+          <div class="roster-mono" aria-hidden="true">JS</div>
+          <div class="roster-id">
+            <h3>Jameson Staley</h3>
+            <p data-es="Fundador y CEO" class="roster-role">Founder &amp; CEO</p>
+          </div>
+          <div class="roster-work">
+            <p data-es="Pregúntale sobre estrategia, anuncios y medición." class="roster-ask">Ask about strategy, ads and tracking.</p>
+            <p data-es="8 años manejando campañas para organizaciones deportivas, firmas de bienes raíces comerciales y negocios de servicios locales. Empezó a los 15. Trabajas con la persona que construyó la empresa." class="roster-bio">8 years running campaigns for sports orgs, CRE firms, and local service businesses. Started at 15. You work with the person who built the company.</p>
+          </div>
+        </li>
+        <li class="roster-row roster-feature">
+          <div class="roster-photo">
+            <img data-es-alt="Marco Myatt, consultor de ventas de marketing digital en The Staley Social" src="assets/images/marco-myatt.webp" alt="Marco Myatt, Digital Marketing Sales Consultant at The Staley Social" width="400" height="400" loading="lazy">
+          </div>
+          <div class="roster-id">
+            <h3>Marco Myatt</h3>
+            <p data-es="Consultor de ventas de marketing digital" class="roster-role">Digital Marketing Sales Consultant</p>
+          </div>
+          <div class="roster-work">
+            <p data-es="Pregúntale sobre crecimiento y ventas." class="roster-ask">Ask about growth and sales.</p>
+            <p data-es="Vendió autos en siete concesionarios de Cable Dahmer Automotive y superó a más del 60% de sus consultores de ventas. Está terminando su carrera de marketing en UCM." class="roster-bio">Sold cars across seven Cable Dahmer Automotive locations and outsold more than 60% of their sales consultants. Finishing a marketing degree at UCM.</p>
+            <a href="https://www.linkedin.com/in/marco-myatt" target="_blank" rel="noopener" class="roster-link">LinkedIn →</a>
+          </div>
+        </li>
+        <li class="roster-row reveal">
+          <div class="roster-mono" aria-hidden="true">KM</div>
+          <div class="roster-id">
+            <h3>Kayden M.</h3>
+            <p data-es="Dirección creativa" class="roster-role">Creative Director</p>
+          </div>
+          <div class="roster-work">
+            <p data-es="Pregunta sobre el trabajo creativo." class="roster-ask">Ask about creative work.</p>
+            <p data-es="Dirige el trabajo creativo y de marca: cómo se ve un cliente en su sitio, sus publicaciones y sus anuncios." class="roster-bio">Leads creative and brand work: how a client looks across their site, their posts and their ads.</p>
+          </div>
+        </li>
+        <li class="roster-row reveal">
+          <div class="roster-mono" aria-hidden="true">VG</div>
+          <div class="roster-id">
+            <h3>Gevon &ldquo;Von&rdquo; Garner</h3>
+            <p data-es="Especialista de marca" class="roster-role">Brand Specialist</p>
+          </div>
+          <div class="roster-work">
+            <p data-es="Pregunta sobre tu marca e identidad visual." class="roster-ask">Ask about your brand and visual identity.</p>
+            <p data-es="Dirección de marca e identidad visual. Hace que cada cliente se vea como una sola empresa en todas partes." class="roster-bio">Brand direction and visual identity. Keeps every client looking like one company everywhere people find them.</p>
+          </div>
+        </li>
+        <li class="roster-row reveal">
+          <div class="roster-mono" aria-hidden="true">G</div>
+          <div class="roster-id">
+            <h3>Gannon</h3>
+            <p data-es="Desarrollo back end" class="roster-role">Back End Development</p>
+          </div>
+          <div class="roster-work">
+            <p data-es="Pregunta sobre software y apps." class="roster-ask">Ask about software and apps.</p>
+            <p data-es="Trabaja con Jameson en el código detrás de nuestro software y nuestras apps." class="roster-bio">Works on the code behind our software and apps with Jameson.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="roster-systems reveal">
+        <div>
+          <h3 data-es="The Staley OS">The Staley OS</h3>
+          <p data-es="Motor de automatización" class="roster-role">Automation Engine</p>
+          <p data-es="Software hecho a la medida que mantiene cada lead en un solo pipeline para que ninguno se pierda.">Purpose-built software that keeps every lead in one pipeline so none slip.</p>
+        </div>
+        <div>
+          <h3 data-es="Monitoreo permanente">Always-On Monitoring</h3>
+          <p data-es="Control de calidad" class="roster-role">Quality Control</p>
+          <p data-es="Cada automatización se vigila, se verifica y se repara las 24 horas. Si algo se rompe a las 2 de la mañana, se detecta y se arregla antes de que tú o tus clientes lo noten.">Every automation is watched, verified, and repaired around the clock. If something breaks at 2am, it gets caught and fixed before you or your customers ever notice.</p>
+        </div>
       </div>
 
-      <div class="team-grid">
-        <div class="team-card reveal">
-          <div class="team-avatar photo"><img data-es-alt="Jameson Staley, fundador de The Staley Social" src="assets/images/jameson-head.webp" alt="Jameson Staley, Founder of The Staley Social" width="400" height="400" loading="lazy"></div>
-          <div data-es="Jameson Staley" class="name">Jameson Staley</div>
-          <div data-es="Fundador y operador" class="role">Founder &amp; Operator</div>
-          <p data-es="8 años manejando campañas para organizaciones deportivas, firmas de bienes raíces comerciales y negocios de servicios locales. Empecé a los 15. Cada llamada de estrategia, cada auditoría, cada decisión. Trabajas con la persona que lo construyó, no con un ejecutivo de cuenta junior." style="font-size:0.78rem;color:var(--text-3);line-height:1.6;margin-top:10px;">8 years running campaigns for sports orgs, CRE firms, and local service businesses. Started at 15. Every strategy call, every audit, every decision. You work with the person who built it, not a junior account rep.</p>
-        </div>
-        <div class="team-card reveal reveal-delay-1">
-          <div class="team-avatar photo"><img data-es-alt="Marco Myatt, consultor de ventas de marketing digital en The Staley Social" src="assets/images/marco-myatt.webp" alt="Marco Myatt, Digital Marketing Sales Consultant at The Staley Social" width="400" height="400" loading="lazy"></div>
-          <div data-es="Marco Myatt" class="name">Marco Myatt</div>
-          <div data-es="Consultor de ventas de marketing digital" class="role">Digital Marketing Sales Consultant</div>
-          <p data-es="Vendió autos en siete concesionarios de Cable Dahmer Automotive y superó a más del 60% de sus consultores de ventas. Está terminando su carrera de marketing en UCM y dirigió el análisis a fondo de los KC Comets. Es tu contacto directo para crecimiento y ventas." style="font-size:0.78rem;color:var(--text-3);line-height:1.6;margin-top:10px;">Sold cars across seven Cable Dahmer Automotive locations and outsold more than 60% of their sales consultants. Finishing a marketing degree at UCM, and led our deep dive on the KC Comets. Your direct line on growth and sales.</p>
-          <a href="https://www.linkedin.com/in/marco-myatt" target="_blank" rel="noopener" class="team-link">LinkedIn →</a>
-        </div>
-        <div class="team-card reveal reveal-delay-1">
-          <div class="team-avatar">K</div>
-          <div class="name">Kayden M.</div>
-          <div data-es="Dirección creativa" class="role">Creative Director</div>
-          <p data-es="Dirige el trabajo creativo y de marca: cómo se ve un cliente en su sitio, sus publicaciones y sus anuncios." style="font-size:0.78rem;color:var(--text-3);line-height:1.6;margin-top:10px;">Leads creative and brand work: how a client looks across their site, their posts and their ads.</p>
-        </div>
-        <div class="team-card reveal reveal-delay-2">
-          <div class="team-avatar">V</div>
-          <div class="name">Gevon &ldquo;Von&rdquo; Garner</div>
-          <div data-es="Especialista de marca" class="role">Brand Specialist</div>
-          <p data-es="Dirección de marca e identidad visual. Hace que cada cliente se vea como una sola empresa en todas partes." style="font-size:0.78rem;color:var(--text-3);line-height:1.6;margin-top:10px;">Brand direction and visual identity. Keeps every client looking like one company everywhere people find them.</p>
-        </div>
-        <div class="team-card reveal reveal-delay-2">
-          <div class="team-avatar">G</div>
-          <div class="name">Gannon</div>
-          <div data-es="Desarrollo back end" class="role">Back End Development</div>
-          <p data-es="Trabaja con Jameson en el código detrás de nuestro software y nuestras apps." style="font-size:0.78rem;color:var(--text-3);line-height:1.6;margin-top:10px;">Works on the code behind our software and apps with Jameson.</p>
-        </div>
-        <div class="team-card reveal reveal-delay-2">
-          <div data-es="OS" class="team-avatar">OS</div>
-          <div data-es="The Staley OS" class="name">The Staley OS</div>
-          <div data-es="Motor de automatización" class="role">Automation Engine</div>
-          <p data-es="Software hecho a la medida que mantiene cada lead en un solo pipeline para que ninguno se pierda." style="font-size:0.78rem;color:var(--text-3);line-height:1.6;margin-top:10px;">Purpose-built software that keeps every lead in one pipeline so none slip.</p>
-        </div>
-        <div class="team-card reveal reveal-delay-2">
-          <div class="team-avatar">24</div>
-          <div data-es="Monitoreo permanente" class="name">Always-On Monitoring</div>
-          <div data-es="Control de calidad" class="role">Quality Control</div>
-          <p data-es="Cada automatización se vigila, se verifica y se repara las 24 horas. Si algo se rompe a las 2 de la mañana, se detecta y se arregla antes de que tú o tus clientes lo noten." style="font-size:0.78rem;color:var(--text-3);line-height:1.6;margin-top:10px;">Every automation is watched, verified, and repaired around the clock. If something breaks at 2am, it gets caught and fixed before you or your customers ever notice.</p>
-        </div>
-      </div>
-
-      <p data-es="La mayoría de las agencias te venden un equipo de personas que nunca conoces, repartiendo su atención entre 40 clientes. Nosotros construimos lo contrario: un equipo pequeño y senior al que de verdad conoces, respaldado por software que hace el trabajo repetitivo a la perfección, siempre." class="text-center reveal" style="font-size:0.82rem;color:var(--text-3);max-width:560px;margin:32px auto 0;line-height:1.7;">Most agencies sell you a team of people you never meet, splitting attention across 40 clients. We built the opposite: a small, senior crew you actually know, backed by software that does the repetitive work perfectly, every time.</p>
+      <p data-es="La mayoría de las agencias te venden un equipo de personas que nunca conoces, repartiendo su atención entre 40 clientes. Nosotros construimos lo contrario: un equipo pequeño y senior al que de verdad conoces, respaldado por software que hace el trabajo repetitivo a la perfección, siempre." class="roster-close reveal">Most agencies sell you a team of people you never meet, splitting attention across 40 clients. We built the opposite: a small, senior crew you actually know, backed by software that does the repetitive work perfectly, every time.</p>
     </div>
   </section>
 
@@ -411,7 +443,7 @@
         </div>
         <div class="footer-col"><h4 data-es="Servicios">Services</h4><ul>
             <li><a data-es="Curso OPERATOR" href="course.html">OPERATOR course</a></li><li><a data-es="Visualizer Drops" href="visualizer-drops.html">Visualizer Drops</a></li><li><a data-es="Google Ads" href="services.html#google-ads">Google Ads</a></li><li><a data-es="Redes sociales" href="services.html#social">Social Media</a></li><li><a data-es="Diseño web" href="services.html#web">Website Design</a></li><li><a data-es="Google Business" href="services.html#gbp">Google Business</a></li><li><a data-es="Video &amp;amp; Contenido" href="services.html#video">Video &amp; Content</a></li><li><a data-es="Email marketing" href="services.html#email">Email Marketing</a></li></ul></div>
-        <div class="footer-col"><h4 data-es="Empresa">Company</h4><ul><li><a data-es="Nosotros" href="about.html">About</a></li><li><a href="/jameson-staley">Jameson Staley</a></li><li><a data-es="Resultados" href="results.html">Results</a></li><li><a data-es="Trabajos" href="work.html">Work</a></li><li><a data-es="Precios" href="pricing.html">Pricing</a></li><li><a data-es="Contacto" href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4 data-es="Empresa">Company</h4><ul><li><a data-es="Nosotros" href="about.html">About</a></li><li><a data-es="Equipo" href="about.html#team">Team</a></li><li><a data-es="Prensa" href="press.html">Press</a></li><li><a href="/jameson-staley">Jameson Staley</a></li><li><a data-es="Resultados" href="results.html">Results</a></li><li><a data-es="Trabajos" href="work.html">Work</a></li><li><a data-es="Precios" href="pricing.html">Pricing</a></li><li><a data-es="Contacto" href="contact.html">Contact</a></li></ul></div>
         <div class="footer-col"><h4 data-es="Contacto">Contact</h4><ul><li><a data-es="jameson@thestaleysocial.com" href="mailto:jameson@thestaleysocial.com">jameson@thestaleysocial.com</a></li><li><a href="tel:+18166528233">(816) 652-8233</a></li><li><a data-es="Agenda una llamada gratis" href="contact.html#book">Book a free call</a></li><li><span data-es="Kansas City, MO" style="color:var(--text-3);">Kansas City, MO</span></li></ul></div>
       </div>
       <div class="footer-bottom">

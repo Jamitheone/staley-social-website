@@ -1,0 +1,68 @@
+/* Team roster (about.html#team) and press release (press.html). Ruled rows, no cards. */
+.team-section { scroll-margin-top: var(--nav-h); }
+.roster-head { max-width: 620px; margin-bottom: 44px; }
+.roster-head p { color: var(--text-2); margin: 14px 0 10px; }
+.roster-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: 0.88rem; font-weight: 600; text-underline-offset: 4px; }
+.roster-link:hover { text-decoration: underline; }
+
+.roster { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--border); }
+.roster-row { display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px; padding: 36px 0; border-top: 1px solid var(--border); }
+.roster-mono { font-family: var(--font-display); font-size: 3.4rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--text-3); transition: color 0.25s var(--ease); }
+.roster-row:hover .roster-mono { color: var(--blue); }
+.roster-id h3 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.roster-role { color: var(--blue); font-size: 0.85rem; font-weight: 500; margin-top: 8px; }
+.roster-ask { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+.roster-bio { color: var(--text-2); font-size: 0.92rem; line-height: 1.7; max-width: 52ch; }
+
+/* The one professional headshot */
+.roster-feature { padding: 48px 0; align-items: center; }
+.roster-photo { width: 200px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; }
+.roster-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.roster-systems { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 36px 0; border-bottom: 1px solid var(--border); }
+.roster-systems h3 { font-size: 1rem; }
+.roster-systems p { color: var(--text-2); font-size: 0.86rem; line-height: 1.65; margin-top: 8px; max-width: 48ch; }
+.roster-systems .roster-role { color: var(--blue); margin-top: 4px; }
+.roster-close { font-size: 0.85rem; color: var(--text-3); max-width: 62ch; margin-top: 28px; line-height: 1.7; }
+
+.press { padding: calc(var(--nav-h) + 64px) 0 96px; }
+.press .container { max-width: 760px; }
+.press h1 { margin: 12px 0 36px; }
+.press-body { border-top: 1px solid var(--border); padding-top: 32px; color: var(--text-2); line-height: 1.8; }
+.press-body p { margin-bottom: 18px; }
+.press-body h2 { font-family: var(--font-display); font-size: 1.35rem; color: var(--text); margin: 40px 0 14px; }
+.press-body strong { color: var(--text); }
+.press-body ul { list-style: none; padding: 0; margin-bottom: 8px; }
+.press-body li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.press-body a:not(.roster-link) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.press-end { text-align: center; color: var(--text-3); margin-top: 40px; }
+
+@media (max-width: 900px) {
+  .roster-row { grid-template-columns: 96px minmax(0, 1fr); gap: 12px 24px; }
+  .roster-work { grid-column: 2; }
+  .roster-mono { font-size: 2.4rem; }
+  .roster-photo { width: 96px; border-radius: 12px; grid-row: span 2; }
+  .roster-feature { align-items: start; }
+}
+@media (max-width: 600px) {
+  .roster-row { grid-template-columns: 1fr; }
+  .roster-work { grid-column: auto; }
+  .roster-photo { width: 100%; max-width: 320px; grid-row: auto; }
+  .roster-systems { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* Scroll story for the headshot: it unmasks as the row arrives, scrubbed by scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .roster-feature { view-timeline: --marco block; }
+    .roster-photo { animation: photo-unmask linear both; animation-timeline: --marco; animation-range: entry 10% cover 45%; }
+    .roster-photo img { animation: photo-settle linear both; animation-timeline: --marco; animation-range: entry 10% cover 60%; }
+    .roster-feature .roster-id, .roster-feature .roster-work { animation: text-rise linear both; animation-timeline: --marco; animation-range: entry 20% cover 40%; }
+  }
+}
+@keyframes photo-unmask { from { clip-path: inset(100% 0 0 0 round 16px); } to { clip-path: inset(0 0 0 0 round 16px); } }
+@keyframes photo-settle { from { transform: scale(1.18); } to { transform: scale(1); } }
+@keyframes text-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .team-section .reveal { opacity: 1; transform: none; transition: none; }
+}
