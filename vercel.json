@@ -97,6 +97,10 @@
       "destination": "/tracker-kit.html"
     },
     {
+      "source": "/apps",
+      "destination": "/apps.html"
+    },
+    {
       "source": "/tracker-kit-thanks",
       "destination": "/tracker-kit-thanks.html"
     }

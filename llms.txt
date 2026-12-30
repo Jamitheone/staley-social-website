@@ -15,7 +15,26 @@
 - [About](https://thestaleysocial.com/about.html): founder background, company story
 - [Jameson Staley](https://thestaleysocial.com/jameson-staley): founder profile, background, clients, FAQ
 - [Staley OS](https://thestaleysocial.com/os.html): self-serve CRM/software product
+- [Apps](https://thestaleysocial.com/apps): every app we build, free and paid
 - [Contact](https://thestaleysocial.com/contact.html): booking, phone, email
+
+## Apps
+
+Every app we build. Full list with details: https://thestaleysocial.com/apps
+
+- [Focal](https://thestaleysocial.com/focal-lite): Focal blurs your Mac screen when you have worked past your block, and a real break clears it. Focal Lite is free and open source. The full version adds adaptive block and break lengths. For: People who work through their breaks. Runs on: Mac. Price: 29.00 USD, one time.
+- [Tracker Kit](https://thestaleysocial.com/tracker-kit): Tracker Kit makes a clean progress page for a bike build: stages, parts, costs and a percent ring. Four themes. Works offline, with no accounts and no tracking. For: Riders building or rebuilding a motorcycle. Runs on: Web, host it anywhere. Price: 19.00 USD, one time.
+- [Focal Timer](https://thestaleysocial.com/focal-timer/): The free web version of the Focal break timer. Runs in the browser and installs to the home screen. For: Anyone who wants a break timer on any device. Runs on: Web, iPhone, Android, desktop. Price: free.
+- [Health OS](https://jamitheone.github.io/health-os/): A simple offline appointment book for a small practice. Providers or rooms, weekly hours, book and cancel by day. Nothing leaves your device. For: Small practices and solo providers. Runs on: Web, iPhone, Android, desktop. Price: free.
+- [Hoop Build Lab](https://vx-hoop-build-lab.vercel.app): A build planner for basketball video games. Enter your attributes, caps and gates, and it shows which gates you meet now and what to upgrade next. It ships with no game data. For: Players planning a build. Runs on: Web, iPhone, Android, desktop. Price: free.
+- [Ride Story](https://jamitheone.github.io/ride-story/): Turn a ride into a card and a short story. Import a GPX file or try a sample. Private, with no account and no network calls. For: Motorcycle and bicycle riders. Runs on: Web, iPhone, Android, desktop. Price: free.
+- [Stoppie](https://jamitheone.github.io/stoppie/): A one-thumb motorcycle stunt arcade game. Hold for a wheelie, release for a stoppie, chain flips for a streak. For: Anyone with a minute to kill. Runs on: Web, iPhone, Android, desktop. Price: free.
+- [Sleep Collector](https://jamitheone.github.io/sleep-collector/): Log your bed and wake time each morning. It scores the night 0 to 100, keeps a streak, and hatches a creature from a book of 12. For: People building a steady sleep habit. Runs on: Web, iPhone, Android, desktop. Price: free.
+- [ARIS Arena](https://jamitheone.github.io/aris-arena/): A small real-time strategy sandbox in the browser. Watch two scripted sides play a build order, or take over one side yourself. For: Strategy game players studying build orders. Runs on: Web, iPhone, Android, desktop. Price: free.
+- [Decom Desk](https://decom-desk.vercel.app): A calm phone app for office decommissioning crews: a daily call list of prospects, simple stages, square-foot estimates, and one-tap call and text. For: Office decommissioning and asset recovery crews. Runs on: Web, iPhone, Android, desktop. Price: free.
+- [Prospect Pocket](https://jamitheone.github.io/prospect-pocket/): A prospect list that lives on your phone and works offline, with nothing sent to a server. For: Salespeople working a call list. Runs on: Web, iPhone, Android, desktop. Price: free.
+- [Build Gate Checker](https://jamitheone.github.io/build-gate-checker/): Shows which badges, takeovers and dribble animations an NBA 2K27 MyPLAYER build has unlocked, and how many attribute points away each locked one is. For: NBA 2K27 MyPLAYER players. Runs on: Web, iPhone, Android, desktop. Price: free.
+- [Cortex](https://github.com/Jamitheone/cortex): Cortex turns a folder of notes, docs and code into a searchable map and answers questions with the file that says it. Runs on your own machine with no account. For: People with a large folder of notes or code. Runs on: Mac, Linux, Windows (Python). Price: free.
 
 ## Contact
 

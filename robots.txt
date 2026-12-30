@@ -22,4 +22,14 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
+# Model crawlers, allowed so the apps and pages can be read and cited.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://thestaleysocial.com/sitemap.xml
