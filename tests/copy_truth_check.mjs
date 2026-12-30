@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 const BANNED = [
   // commit A: features that do not run
-  /60[- ]second/i, /\b60s\b/, /os-big-num">60/, /&middot; (60s|2m)/, /60 segundos/i, /under 60 seconds/i, /within 60 seconds/i, /in 60 s\b/i, /\b60 s\b/,
+  /60[- ]second/i, /automatic posting/i, /publicación automática/i, /Автоматическая публикация/, /run on autopilot/i, /team seats|seats for your team|accesos para tu equipo|cuentas de equipo/i, /advanced automations|automatizaciones avanzadas/i, /contracts and a community|contratos + comunidades|contratos y un espacio/i, /priority support|soporte prioritario/i, /\b60s\b/, /os-big-num">60/, /&middot; (60s|2m)/, /60 segundos/i, /under 60 seconds/i, /within 60 seconds/i, /in 60 s\b/i, /\b60 s\b/,
   /\bSMS\b/, /text(s)? and email/i, /texto y (un )?correo/i, /text going out/i, /text back/i,
   /call[- ]tracking/i, /tracking numbers/i, /rastreo de llamadas/i, /seguimiento de llamadas/i,
   /live (marketing )?dashboard/i, /panel (de marketing )?en vivo/i, /real[- ]time/i, /tiempo real/i, /ad spend, all/i,
