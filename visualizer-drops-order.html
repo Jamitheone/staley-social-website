@@ -270,6 +270,7 @@
       if(!$('rights').checked) return showErr('Please confirm the rights box.','Confirma la casilla de derechos.');
       var o={artist:$('artist').value.trim(),title:$('title').value.trim(),track_links:links.slice(0,need),plan:plan,color:val('color'),vertical:val('vertical'),email:$('email').value.trim(),rights:'yes',extra_titles:$('extra').value.trim()};
       var btn=$('send'); btn.disabled=true; btn.textContent=L('Sending...','Enviando...');
+      navigator.sendBeacon('/api/site-lead',new Blob([JSON.stringify({form:'visualizer-drops',email:o.email,firstName:o.artist,message:JSON.stringify(o)})],{type:'application/json'}));
       fetch('https://formsubmit.co/ajax/thestaleysocial@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify({_subject:'Visualizer Drops order: '+o.artist+' - '+o.title,_template:'table',_captcha:'false',name:o.artist,email:o.email,
           Plan:plan==='bundle3'?'3 videos, $120':'1 video, $49',Artist:o.artist,Title:o.title,'Audio links':links.join(' '),Color:o.color,Vertical:o.vertical,

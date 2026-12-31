@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const tmp = mkdtempSync(join(tmpdir(), 'leadcheck-'));
 writeFileSync(join(tmp, 'package.json'), '{"type":"module"}');
-for (const f of ['_own.js', 'start-lead.js', 'audit-lead.js', 'brand-intake.js', 'ads-intake.js']) copyFileSync(join(here, f), join(tmp, f));
+for (const f of ['_own.js', 'start-lead.js', 'audit-lead.js', 'brand-intake.js', 'ads-intake.js', 'site-lead.js']) copyFileSync(join(here, f), join(tmp, f));
 const load = async (f) => (await import(pathToFileURL(join(tmp, f)).href)).default;
 
 let own, backup, calls, errors;
@@ -43,6 +43,7 @@ const forms = {
   'start-lead.js': { firstName: 'A', email: 'a@real.com', tier: '397' },
   'audit-lead.js': { firstName: 'A', email: 'a@real.com', business: 'B', website: 'b.com' },
   'brand-intake.js': { contactName: 'A B', email: 'a@real.com', business: 'B', answers: { q: 'x' } },
+  'site-lead.js': { form: 'contact', email: 'a@real.com', message: 'hi' },
   'ads-intake.js': { contactName: 'A B', email: 'a@real.com', business: 'B', answers: { q: 'x' } },
 };
 for (const [f, body] of Object.entries(forms)) {
@@ -88,4 +89,4 @@ for (const [f, body] of Object.entries(forms)) {
   r = await run(h, {});
   assert(r.code === 400 && calls.length === 0, f + ' missing fields');
 }
-console.log('lead handlers: ALL PASS (4 handlers x tunnel up / down+backup / both down / test addresses / validation)');
+console.log('lead handlers: ALL PASS (5 handlers x tunnel up / down+backup / both down / test addresses / validation)');

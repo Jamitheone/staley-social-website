@@ -151,6 +151,7 @@
     var done=function(){f.style.display='none';document.getElementById('thanks').style.display='block';gtag('event','blog_autopilot_signup');};
     var btn=document.getElementById('bssend'),err=document.getElementById('bserr');
     err.textContent=''; btn.disabled=true;
+    navigator.sendBeacon('/api/site-lead',new Blob([JSON.stringify({form:'blog-autopilot',email:rec.email,business:rec.business,message:msg})],{type:'application/json'}));
     fetch('https://formsubmit.co/ajax/thestaleysocial@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({_subject:'Blog Autopilot signup: '+rec.business,name:rec.business,email:rec.email,message:msg})})
     .then(function(r){return r.json()}).then(function(j){ if(String(j.success)!=='true') throw new Error('fail'); done(); })

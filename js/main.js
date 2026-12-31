@@ -347,6 +347,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contact-form');
   if (form) {
     form.addEventListener('submit', () => {
+      // our own copy, straight to our CRM (api/site-lead.js); sendBeacon survives the page change
+      const v = (n) => (form.elements[n] ? form.elements[n].value.trim() : '');
+      navigator.sendBeacon('/api/site-lead', new Blob([JSON.stringify({
+        form: 'contact', firstName: v('first-name'), lastName: v('last-name'), email: v('email'), business: v('business'),
+        message: `Service: ${v('service')}\nBudget: ${v('budget')}\n${v('message')}`, honey: v('_honey'),
+      })], { type: 'application/json' }));
       const btn = form.querySelector('[type="submit"]');
       btn.textContent = document.documentElement.lang === 'es' ? 'Enviando…' : 'Sending…';
       btn.disabled = true;
@@ -490,12 +496,4 @@ document.addEventListener('click', function (e) {
   var h = a.getAttribute('href') || '';
   if (h.indexOf('tel:') === 0) gtag('event', 'call_click', { page: location.pathname, transport_type: 'beacon' });
   else if (/#book$/.test(h)) gtag('event', 'book_cta', { page: location.pathname });
-});
-window.addEventListener('message', function (e) {
-  if (!/leadconnectorhq\.com|msgsndr\.com/.test(e.origin) || typeof gtag !== 'function') return;
-  var d = typeof e.data === 'string' ? e.data : JSON.stringify(e.data || '');
-  if (/booking|appointment/i.test(d) && /complete|confirm|success|booked/i.test(d) && !window.__tssBooked) {
-    window.__tssBooked = true;
-    gtag('event', 'booking_complete', { page: location.pathname });
-  }
 });
