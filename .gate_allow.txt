@@ -39,17 +39,25 @@ looks like your brand
 scripted and shot
 nurture flows
 
-# --- 11/10: same class as above (guarantee offer, real KC Comets result per memory/tss_agency_bible.md, dashboard labeled "example view, illustrative data") ---
+# --- 11/10: same class as above (guarantee offer, dashboard labeled "example view, illustrative data") ---
 30% more Google Business Profile views
-ticket sales in month 1
 14 Leads today
 
 # --- 12/01: Groq fallback (Strata down) quotes these differently. Real case-study numbers (results.html)
 # and the homepage product mock, which is labeled "Staley OS dashboard · example view" ---
-More ticket sales
 Leads in week 1
 Open pipeline
 Google rating
 $8,500
 $5,200
 $12,000
+
+# --- 12/31: each checked against its source. The Comets 20% claim was removed, never re-allow it. ---
+# 14 pages: client-sites/kc-comets/SEO_CHANGELOG.md (12/18), descriptions confirmed live on kccomets.com
+14 Pages set up for Google
+# 3 bugs: memory/google_ads_strategy.md line 138
+3 Tracking bugs found and fixed
+# invented people in the product mock, which is labeled "example view"
+Darnell Pruitt
+Marisol Vega
+Aaron Whitfield
