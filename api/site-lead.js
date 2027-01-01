@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   if (b.form === 'ofb-contact') {
     for (const [k, n] of [['name', 160], ['company', 160], ['phone', 40], ['project', 4000], ['timeline', 200], ['size', 200]]) fields[k] = clean(b[k], n);
   }
-  const stored = await storeLead(b.form, fields, b.form === 'ofb-contact' ? 10000 : 45000); // the others are beacons, nobody is waiting
+  const stored = await storeLead(b.form, fields, b.form === 'ofb-contact' ? 9000 : 45000); // OFB waits 20 s at most (9 + a 4 s try + a 5 s save), the others are beacons, nobody is waiting
   if (!stored && !isTest(email)) leadLost(b.form, fields);
   return res.status(stored ? 200 : 502).json({ ok: !!stored, stored: !!stored, via: stored || undefined, ...(isTest(email) && { test: true }) });
 }

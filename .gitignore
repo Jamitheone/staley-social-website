@@ -1,2 +1,3 @@
 .vercel
 graphify-out/
+node_modules/
