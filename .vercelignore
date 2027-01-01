@@ -1,0 +1,4 @@
+# once this file exists the CLI stops reading .gitignore, so both lists live here
+.vercel
+graphify-out
+tests

@@ -9,7 +9,7 @@ async function run(body) {
   globalThis.fetch = async (url, opts) => {
     assert(String(url).includes('track.thestaleysocial.com/lead'), 'only our own store is called: ' + url);
     calls.push(JSON.parse(opts.body));
-    return { ok: true, status: 200, json: async () => ({}) };
+    return { ok: true, status: 200, json: async () => ({ id: calls.at(-1).id }) }; // our server echoes the id
   };
   const res = { code: 0, status(c) { this.code = c; return this; }, json() { return this; } };
   await handler({ method: 'POST', body }, res);

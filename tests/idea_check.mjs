@@ -4,12 +4,14 @@ import handler from '../api/idea.js';
 
 async function run(body, method = 'POST', ok = true) {
   const calls = [];
-  globalThis.fetch = async (url, opts) => { calls.push({ url, body: JSON.parse(opts.body) }); return { ok }; };
+  globalThis.fetch = async (url, opts) => { const { id, at, ...body } = JSON.parse(opts.body); assert(id && at); calls.push({ url, body }); return { ok, json: async () => ({ id }) }; }; // our server echoes the id
   const res = { code: 0, out: null, status(c) { this.code = c; return this; }, json(o) { this.out = o; return this; } };
   await handler({ method, body }, res);
   return { res, calls };
 }
 
+// the handlers wait between tries: jump the clock instead of waiting
+let skew = 0; const now = Date.now; Date.now = () => now() + skew; globalThis.setTimeout = (f, ms = 0) => { skew += ms; setImmediate(f); };
 let r = await run({ email: ' Kim@Z.com ', title: '  Invoice from\u0000 the board ', body: 'x'.repeat(5000) });
 assert.equal(r.res.code, 200);
 assert.equal(r.calls.length, 1);

@@ -1,32 +1,46 @@
-// Our own lead store comes first. Every form handler posts the lead to our tracking server
-// (agents/track_server.py /lead, one JSON line per submit). GHL is gone (locked 12/18/2026), so there is no
-// third copy; instead, when our store fails (the serveo tunnel to the Mac drops often), the lead goes down a
-// second path that does not touch the Mac:
-//   1. server: Resend REST to our own inbox, dormant until RESEND_API_KEY is set in Vercel (one paste). FormSubmit
-//      cannot be used here, it only accepts browser requests (verified 12/29: server-side POSTs time out/403).
-//   2. browser: js/lead-backup.js posts to FormSubmit when a handler answers stored:false (checkout.html does).
-// storeLead returns 'own' | 'backup' | false. Test addresses (.invalid) never use the backup, so nothing real is emailed.
+// Every form handler saves its lead through storeLead: our tracking server on the MacBook (agents/track_server.py
+// /lead) through the serveo tunnel. The tunnel drops for a few seconds about 100 times a day, so a failed send is
+// repeated for `patience` ms. Every try carries the same id, made once here, and the Mac stores an id once, so a send
+// that died AFTER the Mac saved it can be repeated safely.
+// Mac off for longer than that: the page's own FormSubmit email is the copy, and agents/lead_reconcile.py adds any
+// emailed lead our store does not have. (Resend below is a server-side version, dormant until RESEND_API_KEY is set.)
+// storeLead returns 'own' | 'backup' | false. Test addresses (.invalid) are never emailed.
+import { randomUUID } from 'node:crypto';
 const TRACK = 'https://track.thestaleysocial.com/lead';
 const INBOX = 'thestaleysocial@gmail.com';
 
-export async function storeLead(form, fields) {
-  try {
-    const r = await fetch(TRACK, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ form, ...fields }),
-      signal: AbortSignal.timeout(4000),
-    });
-    if (r.ok) return 'own';
-    console.error('own lead store refused', form, r.status);
-  } catch (e) {
-    console.error('own lead store failed', form, e && e.message);
+const PAUSE = 2000;
+export async function storeLead(form, fields, patience = 12000) {
+  const lead = { form, ...fields, id: randomUUID(), at: new Date().toISOString() };
+  const end = Date.now() + patience;
+  for (;;) {
+    if (await sendOwn(lead)) return 'own';
+    if (Date.now() + PAUSE > end) break;
+    await new Promise((r) => setTimeout(r, PAUSE));
   }
   if (isTest(fields && fields.email)) return false;
   return (await backupLead(form, fields)) ? 'backup' : false;
 }
 
-// ponytail: plain-text email of the whole lead, no template. Swap for a durable queue if volume ever warrants.
+async function sendOwn(lead) {
+  try {
+    const r = await fetch(TRACK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(lead),
+      redirect: 'manual', // a dropped serveo bind can answer 302 to its own page, and following that reads as a 200
+      signal: AbortSignal.timeout(4000),
+    });
+    // only our server can echo the id back, so a 200 from anything else in between is not a saved lead
+    if (r.ok && (await r.json()).id === lead.id) return true;
+    console.error('own lead store refused', lead.form, r.status);
+  } catch (e) {
+    console.error('own lead store failed', lead.form, e && e.message);
+  }
+  return false;
+}
+
+// ponytail: plain-text email of the whole lead, no template.
 async function backupLead(form, fields) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
@@ -54,5 +68,5 @@ async function backupLead(form, fields) {
 // Live oracle: POST a @x.invalid email, expect { ok: true, stored: true, test: true }.
 export const isTest = (email) => /\.invalid$/i.test(String(email || '').trim());
 
-// Both stores failed: the lead exists only in this log line, so it carries the whole lead.
+// Not stored by the server: besides the page's email copy the lead exists only in this log line, so it carries the whole lead.
 export const leadLost = (form, fields) => console.error('LEAD LOST: own store and backup both failed', form, JSON.stringify(fields));

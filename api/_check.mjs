@@ -13,6 +13,8 @@ writeFileSync(join(tmp, 'package.json'), '{"type":"module"}');
 for (const f of ['_own.js', '_cors.js', 'start-lead.js', 'audit-lead.js', 'brand-intake.js', 'ads-intake.js', 'site-lead.js']) copyFileSync(join(here, f), join(tmp, f));
 const load = async (f) => (await import(pathToFileURL(join(tmp, f)).href)).default;
 
+// the handlers wait between tries: jump the clock instead of waiting
+let skew = 0; const now = Date.now; Date.now = () => now() + skew; globalThis.setTimeout = (f, ms = 0) => { skew += ms; setImmediate(f); };
 let own, backup, calls, errors;
 globalThis.fetch = async (url, opts = {}) => {
   const u = String(url);
@@ -20,7 +22,7 @@ globalThis.fetch = async (url, opts = {}) => {
   if (u.includes('track.thestaleysocial.com/lead')) {
     if (own === 'down') throw new Error('tunnel down');
     if (own === '502') return { ok: false, status: 502, text: async () => '' };
-    return { ok: true, status: 200, json: async () => ({}), text: async () => '' };
+    return { ok: true, status: 200, json: async () => ({ id: JSON.parse(opts.body).id }), text: async () => '' }; // our server echoes the id
   }
   if (u.includes('api.resend.com')) {
     if (backup === 'down') throw new Error('resend down');

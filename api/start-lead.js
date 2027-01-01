@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   const referrer = typeof ref === 'string' ? ref.replace(/[^a-z0-9-]/gi, '').slice(0, 32) : '';
 
   const fields = { firstName, lastName, email, business, phone, tier: t, utm: src, ref: referrer };
-  const stored = await storeLead('start', fields);
+  const stored = await storeLead('start', fields, 8000);
   if (isTest(email)) return res.status(stored ? 200 : 502).json({ ok: !!stored, stored: !!stored, test: true });
   if (!stored) leadLost('start', fields);
   // never block the checkout: Square still collects the buyer's email at payment. stored:false tells the page
