@@ -1,7 +1,9 @@
 import { storeLead, isTest, leadLost } from './_own.js';
+import { cors } from './_cors.js';
 // Vercel serverless: audit form → our own lead store (agents/track_server.py /lead), backup path in _own.js.
 // Email notify is done client-side (browser → formsubmit); formsubmit 403s server-side POSTs.
 export default async function handler(req, res) {
+  if (cors(req, res)) return;
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
 
   const { firstName, lastName, email, business, website, phone, honey, ref } = req.body || {};

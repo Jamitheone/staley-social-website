@@ -164,7 +164,9 @@
         <div>
           <div class="contact-form reveal">
             <h3 data-es="Obtén tu auditoría gratis">Get your free audit</h3>
-            <div id="audit-fallback">
+            <!-- js/report-widget.js replaces this form with the instant website check. With scripts off, or if the
+                 widget can not load, the form below still works on its own. -->
+            <div id="own-report">
             <form id="audit-form" action="https://formsubmit.co/thestaleysocial@gmail.com" method="POST">
               <input type="hidden" name="_subject" value="AUDIT REQUEST from thestaleysocial.com">
               <input type="hidden" name="_next" value="https://thestaleysocial.com/audit.html?sent=true">
@@ -202,7 +204,7 @@
               </button>
             </form>
             </div>
-            <p style="text-align:center;font-size:0.78rem;color:var(--text-3);margin-top:12px;" data-es="Auditoría entregada en un día hábil. Sin spam, sin presentaciones de venta.">Audit delivered within one business day. No spam, no pitch deck.</p>
+            <p style="text-align:center;font-size:0.78rem;color:var(--text-3);margin-top:12px;" data-es="Auditoría completa entregada en un día hábil. Sin spam, sin presentaciones de venta.">Full audit delivered within one business day. No spam, no pitch deck.</p>
           </div>
         </div>
       </div>
@@ -342,6 +344,7 @@
       });
     });
   </script>
+  <script defer src="js/report-widget.js?v=1"></script>
   <script defer src="js/main.js?v=9"></script>
 </body>
 </html>
